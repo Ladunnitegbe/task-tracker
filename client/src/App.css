@@ -1,0 +1,42 @@
+.app {
+  width: 900px;
+  margin: 20px;
+  font-family: "Times New Roman";
+}
+
+.task-input {
+  width: 300px;
+}
+
+.filter-button {
+  font-weight: normal;
+}
+
+.filter-button.selected {
+  font-weight: bold;
+}
+
+.task-table {
+  width: 900px;
+  border-collapse: collapse;
+}
+
+.task-title {
+  text-decoration: none;
+}
+
+.task-title.done {
+  text-decoration: line-through;
+}
+
+.priority {
+  color: green;
+}
+
+.priority.medium {
+  color: orange;
+}
+
+.priority.high {
+  color: red;
+}

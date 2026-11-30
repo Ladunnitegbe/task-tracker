@@ -1,42 +1,505 @@
+/* =========================================================
+   PLASMA TASK TRACKER, App.css
+   Restyled to match the Plasma design (light, minimal, blue accents).
+   Only styles changed; the app's behaviour is untouched.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   0. DESIGN TOKENS
+   All colours, sizes and radii from the design spec live here
+   so the whole group can tweak them in one place.
+   --------------------------------------------------------- */
+:root {
+  --bg: #f5f6fa;            /* main background */
+  --card: #ffffff;          /* task cards, nav, footer */
+  --primary: #438bf5;       /* buttons, active states, logo */
+  --primary-soft: #e8f0fe;  /* light blue tint for active nav link */
+  --text: #263445;          /* main text */
+  --text-muted: #a0a5ae;    /* secondary text */
+  --done: #20c875;          /* completed status */
+  --done-soft: #e3f8ec;     /* completed badge background */
+  --pending: #f0f1f3;       /* pending badge background */
+  --pending-text: #7b818c;  /* pending badge text */
+  --border: #e6e8ed;        /* soft borders */
+  --radius: 12px;
+  --control-height: 42px;
+}
+
+/* ---------------------------------------------------------
+   1. GLOBAL / PAGE BASE
+   Replaces the old Times New Roman + fixed 900px layout with
+   Inter (Arial fallback) on a light grey page.
+   --------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+}
+
 .app {
-  width: 900px;
-  margin: 20px;
-  font-family: "Times New Roman";
+  /* column layout so the footer sits at the bottom of the page */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  width: 100%;
+  background: var(--bg);
 }
 
-.task-input {
-  width: 300px;
+button,
+input,
+select {
+  font-family: inherit;
 }
 
-.filter-button {
-  font-weight: normal;
+/* ---------------------------------------------------------
+   2. TOP NAVIGATION
+   White bar: logo on the left, Tasks / Details & Settings
+   on the right (12px text). "Tasks" gets a light blue pill.
+   --------------------------------------------------------- */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
 }
 
-.filter-button.selected {
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 32px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
   font-weight: bold;
 }
 
-.task-table {
-  width: 900px;
-  border-collapse: collapse;
+.logo-text {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: bold;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------------------------------------------------------
+   3. MAIN CONTENT WRAPPER
+   Centred column, about 680px wide, with 16–24px between
+   sections.
+   --------------------------------------------------------- */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 48px;
+}
+
+/* ---------------------------------------------------------
+   4. PAGE HEADING
+   "Your Tasks" at 24px bold, plus an 11px grey description.
+   --------------------------------------------------------- */
+.page-title {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.page-subtitle {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   5. TASK SUMMARY
+   Small row of counts: Total, Completed, Pending, each with
+   a coloured dot (blue, green, grey).
+   --------------------------------------------------------- */
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+  font-size: 11px;
+}
+
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+.summary-item strong {
+  color: var(--text);
+}
+
+.summary-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.summary-dot.done {
+  background: var(--done);
+}
+
+.summary-dot.pending {
+  background: var(--text-muted);
+}
+
+/* ---------------------------------------------------------
+   6. ADD TASK FORM
+   Long white input + blue "Add Task" button, both 42px tall.
+   Priority and date (existing fields) sit on a quiet second
+   row so they don't compete with the main input.
+   --------------------------------------------------------- */
+.task-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.task-input {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-input:focus,
+.task-select:focus,
+.task-date:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(67, 139, 245, 0.15);
+}
+
+.add-button {
+  height: var(--control-height);
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #3478e6;
+}
+
+/* priority + due date row */
+.task-options {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.task-select,
+.task-date {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 11px;
+  outline: none;
+}
+
+/* ---------------------------------------------------------
+   7. FILTERS
+   Rounded pill buttons: All / Pending / Completed.
+   The active one is solid blue with white text.
+   --------------------------------------------------------- */
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.filter-button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.filter-button.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: bold;
+}
+
+.remaining {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------------
+   8. TASK LIST + CARDS
+   The old bordered table is now a stack of white cards:
+   12px radius, 16px padding, 10px between cards, and a 3px
+   coloured left edge (grey = pending, green = completed).
+   --------------------------------------------------------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-left: 3px solid #c5c9d0;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(38, 52, 69, 0.04);
+}
+
+.task-card.done {
+  border-left-color: var(--done);
+}
+
+/* custom checkbox: empty rounded square, green with a tick when done */
+.task-checkbox {
+  flex-shrink: 0;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid #cfd3da;
+  border-radius: 4px;
+  background: var(--card);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.task-checkbox:checked {
+  border-color: var(--done);
+  background: var(--done);
+}
+
+.task-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* task title: 14px bold navy; struck through and greyed when done */
 .task-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
   text-decoration: none;
 }
 
 .task-title.done {
+  color: var(--text-muted);
   text-decoration: line-through;
 }
 
+/* inline edit field keeps the same look as the main input */
+.edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edit-row input {
+  flex: 1;
+  min-width: 140px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* time/date + status row under the title */
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+/* status badges: 10px, bold, rounded pill */
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pending);
+  color: var(--pending-text);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status.done {
+  background: var(--done-soft);
+  color: var(--done);
+}
+
+/* priority text keeps its green / orange / red colour coding */
 .priority {
-  color: green;
+  color: var(--done);
+  font-size: 10px;
+  font-weight: bold;
 }
 
 .priority.medium {
-  color: orange;
+  color: #f59e0b;
 }
 
 .priority.high {
-  color: red;
+  color: #ef4444;
+}
+
+/* Edit / Delete: small quiet text buttons on the right of the card */
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.action-button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.action-button.danger:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* ---------------------------------------------------------
+   9. FOOTER
+   Simple white strip with a small centred grey line.
+   --------------------------------------------------------- */
+.footer {
+  padding: 22px 20px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.footer strong {
+  color: var(--primary);
+}
+
+/* ---------------------------------------------------------
+   10. SMALL SCREENS
+   Stack the nav and card actions so nothing overflows.
+   --------------------------------------------------------- */
+@media (max-width: 520px) {
+  .navbar-inner {
+    padding: 12px 16px;
+  }
+
+  .main {
+    padding: 28px 16px 40px;
+  }
+
+  .task-card {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

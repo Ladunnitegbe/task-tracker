@@ -1,14 +1,5 @@
-/* =========================================================
-   PLASMA TASK TRACKER, App.css
-   Restyled to match the Plasma design (light, minimal, blue accents).
-   Only styles changed; the app's behaviour is untouched.
-   ========================================================= */
-
-/* ---------------------------------------------------------
-   0. DESIGN TOKENS
-   All colours, sizes and radii from the design spec live here
-   so the whole group can tweak them in one place.
-   --------------------------------------------------------- */
+/* Plasma Task tracker design styles */
+/* Preserve existing app behavior */
 :root {
   --bg: #f5f6fa;            /* main background */
   --card: #ffffff;          /* task cards, nav, footer */
@@ -25,11 +16,7 @@
   --control-height: 42px;
 }
 
-/* ---------------------------------------------------------
-   1. GLOBAL / PAGE BASE
-   Replaces the old Times New Roman + fixed 900px layout with
-   Inter (Arial fallback) on a light grey page.
-   --------------------------------------------------------- */
+/* Set the page-wide font and background */
 * {
   box-sizing: border-box;
 }
@@ -57,11 +44,7 @@ select {
   font-family: inherit;
 }
 
-/* ---------------------------------------------------------
-   2. TOP NAVIGATION
-   White bar: logo on the left, Tasks / Details & Settings
-   on the right (12px text). "Tasks" gets a light blue pill.
-   --------------------------------------------------------- */
+/* Highlight the active navigation link */
 .navbar {
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -119,11 +102,7 @@ select {
   color: var(--primary);
 }
 
-/* ---------------------------------------------------------
-   3. MAIN CONTENT WRAPPER
-   Centred column, about 680px wide, with 16–24px between
-   sections.
-   --------------------------------------------------------- */
+/* Constrain content width for readability */
 .main {
   flex: 1;
   width: 100%;
@@ -132,10 +111,7 @@ select {
   padding: 40px 20px 48px;
 }
 
-/* ---------------------------------------------------------
-   4. PAGE HEADING
-   "Your Tasks" at 24px bold, plus an 11px grey description.
-   --------------------------------------------------------- */
+/* Establish a clear heading hierarchy */
 .page-title {
   margin: 0 0 8px;
   color: var(--text);
@@ -149,11 +125,7 @@ select {
   font-size: 11px;
 }
 
-/* ---------------------------------------------------------
-   5. TASK SUMMARY
-   Small row of counts: Total, Completed, Pending, each with
-   a coloured dot (blue, green, grey).
-   --------------------------------------------------------- */
+/* Give users a quick overview of task status */
 .summary {
   display: flex;
   flex-wrap: wrap;
@@ -188,12 +160,7 @@ select {
   background: var(--text-muted);
 }
 
-/* ---------------------------------------------------------
-   6. ADD TASK FORM
-   Long white input + blue "Add Task" button, both 42px tall.
-   Priority and date (existing fields) sit on a quiet second
-   row so they don't compete with the main input.
-   --------------------------------------------------------- */
+/* Keep task entry controls easy to use */
 .task-form {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -259,11 +226,7 @@ select {
   outline: none;
 }
 
-/* ---------------------------------------------------------
-   7. FILTERS
-   Rounded pill buttons: All / Pending / Completed.
-   The active one is solid blue with white text.
-   --------------------------------------------------------- */
+/* Make the active task filter easy to spot */
 .filters {
   display: flex;
   align-items: center;
@@ -296,12 +259,7 @@ select {
   font-size: 11px;
 }
 
-/* ---------------------------------------------------------
-   8. TASK LIST + CARDS
-   The old bordered table is now a stack of white cards:
-   12px radius, 16px padding, 10px between cards, and a 3px
-   coloured left edge (grey = pending, green = completed).
-   --------------------------------------------------------- */
+/* Separate tasks for easier scanning */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -327,7 +285,7 @@ select {
   border-left-color: var(--done);
 }
 
-/* custom checkbox: empty rounded square, green with a tick when done */
+/* Make completed tasks easy to identify */
 .task-checkbox {
   flex-shrink: 0;
   position: relative;
@@ -364,7 +322,6 @@ select {
   min-width: 0;
 }
 
-/* task title: 14px bold navy; struck through and greyed when done */
 .task-title {
   color: var(--text);
   font-size: 14px;
@@ -406,7 +363,7 @@ select {
   font-size: 10px;
 }
 
-/* status badges: 10px, bold, rounded pill */
+/* status badges*/
 .status {
   padding: 2px 8px;
   border-radius: 999px;
@@ -423,7 +380,7 @@ select {
   color: var(--done);
 }
 
-/* priority text keeps its green / orange / red colour coding */
+
 .priority {
   color: var(--done);
   font-size: 10px;
@@ -438,7 +395,7 @@ select {
   color: #ef4444;
 }
 
-/* Edit / Delete: small quiet text buttons on the right of the card */
+/* Edit / Delete*/
 .task-actions {
   display: flex;
   gap: 6px;
@@ -464,10 +421,7 @@ select {
   color: #ef4444;
 }
 
-/* ---------------------------------------------------------
-   9. FOOTER
-   Simple white strip with a small centred grey line.
-   --------------------------------------------------------- */
+/* Keep the footer visually distinct */
 .footer {
   padding: 22px 20px;
   border-top: 1px solid var(--border);
@@ -481,10 +435,7 @@ select {
   color: var(--primary);
 }
 
-/* ---------------------------------------------------------
-   10. SMALL SCREENS
-   Stack the nav and card actions so nothing overflows.
-   --------------------------------------------------------- */
+/* Prevent layout overflow on small screens */
 @media (max-width: 520px) {
   .navbar-inner {
     padding: 12px 16px;
